@@ -2133,3 +2133,13 @@ memory ~6 GB), so not the memory limit. On the node, reading 16 frames through t
 (whole 500 MB member 0.8 s). ColumnData._read now uses pread (memmap fallback for non-C layouts; exact-match unit test).
 Resubmitted (cluster/saidie/resubmit_new_storms4.sh): F16s1 B 9951 -> C 9952; F17 B 9953 -> C 9954; evaluations A now
 (9955 test / 9958 old_test), B after 9952, C after 9954.
+
+### 2026-12-01: status
+Saidie: F16s1 B 9951 timed out still in encode_members (3h30, even with pread); F17 B 9953 encoded in ~12 min but reached only
+26k/40k in 5 h (time between validation lines grew); dependents never ran. Evaluations A done (9955 / 9958 -> eval_new_{test,old_test}/A).
+Since then sbatch on Saidie fails: "User's group not permitted to use this partition" (partitions general/long-runs now
+AllowGroups=saidie-reservation; the user is in that group per `id`, but Slurm refuses) -> needs the admins.
+Cashew PFF: single_pff val complete (6 storms) 0.332/0.326/0.317 -> RTPS 0.9. Pool test: 16/22 storms; t0/t14 timed out at
+3h40 on engineering-cpu3, t18-21 had not been submitted -> resubmitted (5 h) with single_pff test (RTPS 0.9, 6h30): 824398-824407.
+Pool test, 16 storms, prior nMSE: pool_pff 0.336 vs pool LETKF 0.309 (+0.027 +- 0.018, PFF better on 3/16); worse on theta' (0/16),
+echo (6.3 vs 4.6 dBZ), front (0.85 vs 0.49 km), q_i; q_l level. The validation tie does not hold on test.
